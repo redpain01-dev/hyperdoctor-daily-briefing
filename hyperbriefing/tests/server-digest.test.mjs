@@ -16,6 +16,17 @@ const copy = {
 };
 const previous = { version: 1, checkedAt: "2026-12-14T21:00:00.000Z", unavailable: [], items: [] };
 
+test("발표에 없는 전 세계 배포 단정은 제거하고 핵심 설명에 섞이면 보류한다", async () => {
+  const tail = await summarizeCandidates([original], previous, async () => ({
+    ...copy, feature: copy.feature + " 이 기능은 모든 지원 국가에서 적용됩니다.",
+  }));
+  assert.equal(tail.items[0].feature, copy.feature);
+  const unsupported = await summarizeCandidates([original], previous, async () => ({
+    ...copy, feature: "전 세계에서 두 파일을 나란히 볼 수 있습니다.",
+  }));
+  assert.deepEqual(unsupported, { items: [], failed: ["Claude"] });
+});
+
 test("활용 예시에 원문과 무관한 파일 형식과 기능이 끼어들면 발행하지 않는다", async () => {
   for (const application of ["가상 보고서를 PDF로 내보내고 비교하세요.", "가상 공지를 번역한 뒤 내용을 대조하세요."]) {
     const result = await summarizeCandidates([original], previous, async () => ({ ...copy, application }));

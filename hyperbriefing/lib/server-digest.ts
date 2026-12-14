@@ -79,14 +79,26 @@ function checkedCopy(raw: unknown, excerpt: string, title: string) {
     }
     return text;
   }
-  const headline = field("headline", 3, 80);
-  const feature = field("feature", 8, 260);
-  const application = field("application", 8, 260);
+  const source = title + " " + excerpt;
+  function unsupportedScope(text: string) {
+    return (/전\s*세계|모든\s*(?:지원\s*)?(?:국가|지역|나라)|글로벌\s*(?:제공|출시)/.test(text) &&
+      !/worldwide|globally|all (supported )?(countries|regions|markets)|전\s*세계|모든 (지원 )?(국가|지역)/i.test(source)) ||
+      (/요금제|구독자|유료/.test(text) && !/plan|subscription|subscriber|paid tier|요금제|구독자|유료/i.test(source)) ||
+      (/순차|단계적/.test(text) && !/gradual|roll(?:ing|ed)? out|rollout|in stages|phased|순차|단계적/i.test(source));
+  }
+  const wording = (text: string) => /side by side/i.test(source)
+    ? text.replace(/측면으로/g, "나란히").replace(/문서 측면 비교/g, "문서 나란히 비교") : text;
+  const headline = wording(field("headline", 3, 80));
+  const sentences = wording(field("feature", 8, 260)).split(/(?<=[.!?])\s+/);
+  // 근거 없는 이용 범위가 덧붙은 문장은 제외한다. 핵심 설명 자체가 불확실하면 발행하지 않는다.
+  const feature = sentences.filter((sentence, index) => index === 0 || !unsupportedScope(sentence)).join(" ");
+  const application = wording(field("application", 8, 260));
+  if (unsupportedScope([headline, feature, application].join(" ")) ||
+      (feature.match(/[가-힣]/g)?.length ?? 0) < 8) throw new Error("지원 범위의 근거가 없습니다.");
   if (!/가상|공개/.test(application) || /실제|실명/.test(application) ||
     key(application) === key(feature) || key(feature) === key(headline)) {
     throw new Error("활용 예시를 확인하세요.");
   }
-  const source = title + " " + excerpt;
   const claims = headline + " " + feature;
   const all = claims + " " + application;
   const formats = all.match(/(?:pdf|xlsx?|csv|docx?|pptx?|png|mp4|jpeg|json|html|api|zoom|slack|gmail|excel|youtube)(?![a-z])/gi) ?? [];
