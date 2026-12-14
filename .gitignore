@@ -15,6 +15,9 @@
 
 # next.js
 /.next/
+/hyperbriefing/.next/
+/hyperbriefing/next-env.d.ts
+/hyperbriefing/content/*.writing
 /out/
 
 # production

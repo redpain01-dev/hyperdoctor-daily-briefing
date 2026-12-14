@@ -1,0 +1,70 @@
+name: Hyperbriefing morning
+on:
+  schedule:
+    # 한국시간 04:17, 05:37, 06:47. 첫 성공 후 다음 예약은 수집 상태만 확인한다.
+    - cron: "17 19 * * *"
+    - cron: "37 20 * * *"
+    - cron: "47 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hyperbriefing-morning
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund --omit=dev
+      - id: check
+        run: node hyperbriefing/scripts/server-morning.mjs collect
+      - name: Start isolated Korean summarizer
+        if: steps.check.outputs.model == 'true'
+        run: bash hyperbriefing/scripts/inference.sh
+      - name: Validate official updates
+        if: steps.check.outputs.run == 'true'
+        run: node hyperbriefing/scripts/server-morning.mjs write
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.check.outputs.run == 'true'
+        with:
+          name: hyperbriefing-changes
+          path: ${{ runner.temp }}/incoming.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: collect
+    if: needs.collect.outputs.run == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hyperbriefing-changes
+          path: ${{ runner.temp }}
+      - name: Save only the verified digest
+        run: |
+          node hyperbriefing/scripts/server-morning.mjs publish
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- hyperbriefing/content/digest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Hyperbriefing daily digest [skip ci]" -- hyperbriefing/content/digest.json
+          git push origin HEAD:main

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "notice": {
+    "enabled": true,
+    "title": "방장 공지",
+    "body": "원장님들, 하이퍼브리핑에서 함께 실습해 보고 싶은 주제가 있으면 단톡방에 남겨 주세요. 진료실에서 반복하는 일이나 직접 만들어 보고 싶은 도구도 좋습니다.\n\n실습 결과를 나눌 때는 가상 예문만 사용해 주세요. 실제 차트, 환자 사진이나 녹음은 공유하지 말아 주세요."
+  },
+  "sections": [
+    {
+      "key": "weather",
+      "enabled": true
+    },
+    {
+      "key": "news",
+      "enabled": true
+    },
+    {
+      "key": "updates",
+      "enabled": true
+    },
+    {
+      "key": "practice",
+      "enabled": true
+    },
+    {
+      "key": "term",
+      "enabled": true
+    },
+    {
+      "key": "lab",
+      "enabled": true
+    }
+  ],
+  "overrides": {}
+}

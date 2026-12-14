@@ -1,0 +1,25 @@
+@import "../../src/app/globals.css";
+@source "../../src/components";
+@source "../components";
+@source "./";
+
+body {
+  overflow-wrap: anywhere;
+}
+
+#practice-heading, section[aria-labelledby="practice-heading"] p,
+section[aria-labelledby="practice-heading"] h3 {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+summary, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -323,7 +323,7 @@ function wmoCodeToText(code: number): string {
   return "날씨";
 }
 
-async function fetchFallbackWeather(): Promise<WeatherRow[]> {
+async function fetchFallbackWeather(start: string, end: string, cache: RequestCache): Promise<WeatherRow[]> {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.searchParams.set("latitude", "37.5665");
   url.searchParams.set("longitude", "126.9780");
@@ -332,14 +332,16 @@ async function fetchFallbackWeather(): Promise<WeatherRow[]> {
     "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
   );
   url.searchParams.set("timezone", "Asia/Seoul");
-  url.searchParams.set("forecast_days", "7");
+  // 정적 빌드의 fetch 캐시도 한국 날짜별로 분리한다.
+  url.searchParams.set("start_date", start);
+  url.searchParams.set("end_date", end);
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
     const response = await fetch(url.toString(), {
-      cache: "force-cache",
+      cache,
       signal: controller.signal,
     });
     if (!response.ok) throw new Error(`OPEN_METEO HTTP ${response.status}`);
@@ -369,8 +371,13 @@ async function fetchFallbackWeather(): Promise<WeatherRow[]> {
 
 const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
 
-export async function getWeeklyWeather(): Promise<DailyWeather[] | null> {
+export async function getWeeklyWeather(fallbackCache: RequestCache = "force-cache"): Promise<DailyWeather[] | null> {
   const now = new Date();
+  const { y, m, d } = toKstParts(now);
+  const dateAt = (offset: number) => new Date(Date.UTC(y, m - 1, d + offset)).toISOString().slice(0, 10);
+  const today = dateAt(0);
+  const tomorrow = dateAt(1);
+  const lastDay = dateAt(6);
   const serviceKey = process.env.KMA_SERVICE_KEY
     ? normalizeServiceKey(process.env.KMA_SERVICE_KEY)
     : null;
@@ -405,9 +412,9 @@ export async function getWeeklyWeather(): Promise<DailyWeather[] | null> {
   }
 
   // 기상청 한쪽 서비스만 실패했거나 키가 없더라도 주간 날씨 전체가 사라지지 않게 보완한다.
-  if (merged.size < 7) {
+  if (Array.from({ length: 7 }, (_, i) => dateAt(i)).some((date) => !merged.has(date))) {
     try {
-      const fallback = await fetchFallbackWeather();
+      const fallback = await fetchFallbackWeather(today, lastDay, fallbackCache);
       for (const d of fallback) {
         if (!merged.has(d.date)) merged.set(d.date, d);
       }
@@ -416,24 +423,16 @@ export async function getWeeklyWeather(): Promise<DailyWeather[] | null> {
     }
   }
 
-  const { y, m, d } = toKstParts(now);
-  const today = `${fmtDate(y, m, d).slice(0, 4)}-${fmtDate(y, m, d).slice(4, 6)}-${fmtDate(
-    y,
-    m,
-    d
-  ).slice(6, 8)}`;
   const sorted = Array.from(merged.values())
-    .filter((item) => item.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, 7);
+    .filter((item) => item.date >= today && item.date <= lastDay)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   if (sorted.length === 0) return null;
 
-  return sorted.map((item, index) => {
-    // +09:00 오프셋으로 절대시각을 고정한 뒤 getUTCDay()로 읽어야 빌드 서버의
-    // 로컬 타임존(보통 UTC)과 무관하게 항상 KST 기준 요일이 나온다.
-    const dow = WEEKDAY[new Date(`${item.date}T00:00:00+09:00`).getUTCDay()];
-    const label = index === 0 ? "오늘" : index === 1 ? "내일" : `${dow}`;
+  return sorted.map((item) => {
+    // item.date는 이미 한국의 달력 날짜다. 시차를 다시 빼면 요일이 하루씩 밀린다.
+    const dow = WEEKDAY[new Date(item.date).getUTCDay()];
+    const label = item.date === today ? "오늘" : item.date === tomorrow ? "내일" : dow;
     return { ...item, label, icon: skyTextToIcon(item.skyText) };
   });
 }

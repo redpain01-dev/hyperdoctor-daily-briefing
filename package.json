@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:hyperbriefing": "next dev hyperbriefing --webpack -H 127.0.0.1 -p 3100",
+    "build:hyperbriefing": "next build hyperbriefing --webpack",
+    "start:hyperbriefing": "next start hyperbriefing",
+    "test:hyperbriefing": "node --experimental-strip-types --test hyperbriefing/tests/*.test.mjs",
+    "morning:hyperbriefing": "node --experimental-strip-types hyperbriefing/scripts/morning.mjs"
   },
   "dependencies": {
     "next": "16.3.3",
