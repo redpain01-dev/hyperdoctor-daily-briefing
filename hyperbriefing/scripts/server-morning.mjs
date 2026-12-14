@@ -59,7 +59,11 @@ if (mode === "collect") {
       headline: "View documents side by side",
       excerpt: "Users can now open two documents side by side and compare their contents in a single window. The new view highlights differences in the text.",
     };
-    const probe = await summarizeCandidates([sample], { items: [] }, infer);
+    const probe = await summarizeCandidates([sample], { items: [] }, async (...args) => {
+      const response = await infer(...args);
+      console.log("Synthetic example only", JSON.stringify(response).slice(0, 760));
+      return response;
+    });
     if (!probe.items.length) throw new Error("Korean feature and physician use-case validation failed");
     console.log("Korean summary and physician example OK (test only, never published)");
   }
