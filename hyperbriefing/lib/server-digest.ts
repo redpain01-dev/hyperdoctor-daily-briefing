@@ -23,7 +23,8 @@ const system = [
   "application은 의사의 교육, 행정, 연구나 코딩에 쓰는 구체적인 활용 예시입니다. '가상' 또는 '공개'라는 표현을 넣어 대상 자료를 명시하고 확인 방법까지 한두 문장으로 쓰세요.",
   "application은 반드시 '가상' 또는 '공개'로 시작하세요. 가상 학회 일정, 공개 논문, 가상 접수 안내문 중 적절한 자료를 고르세요. 진료 사례를 다루지 마세요.",
   "원문에 없는 숫자, URL, 제품명, 홍보 문구는 쓰지 마세요. JSON만 출력하세요.",
-  '문체 예시 {"publish":true,"evidence":"export meeting notes as PDF","headline":"회의 메모 PDF 내보내기","feature":"회의에서 정리한 내용을 PDF 파일로 저장할 수 있습니다.","application":"가상 직원 회의록을 PDF로 내보내고 담당자와 마감일이 유지됐는지 대조하세요."}',
+  "의사 활용 예시에는 방금 요약한 기능만 써서 어떤 자료의 어느 항목을 어떻게 확인하는지 한 문장으로 쓰세요. 원문에 없는 파일 형식이나 후속 기능은 끼워 넣지 마세요.",
+  "한국어는 읽는 사람이 바로 행동할 수 있게 자연스럽게 쓰세요. 의료 자료처럼 막연한 표현 대신 구체적인 문서나 작업을 적으세요.",
 ].join("\n");
 
 const schema = {
@@ -87,6 +88,14 @@ function checkedCopy(raw: unknown, excerpt: string, title: string) {
   }
   const source = title + " " + excerpt;
   const claims = headline + " " + feature;
+  const all = claims + " " + application;
+  const formats = all.match(/(?:pdf|xlsx?|csv|docx?|pptx?|png|mp4|jpeg|json|html|api|zoom|slack|gmail|excel|youtube)(?![a-z])/gi) ?? [];
+  if (formats.some(format => !source.toLowerCase().includes(format.toLowerCase()))) {
+    throw new Error("원문에 없는 파일 형식 또는 서비스입니다.");
+  }
+  if ((/내보내|내보내기|내보낼/.test(all) && !/export|내보내/i.test(source)) ||
+    (/번역/.test(all) && !/translat|번역/i.test(source)) ||
+    /가상(?:의)? 의료 (?:자료|데이터)/.test(application)) throw new Error("활용 예시의 근거를 확인하세요.");
   if ((/국내|한국(?:에|도|어)/.test(claims) && !/korea|한국|국내/i.test(source)) ||
     (/무료/.test(claims) && !/free|no cost|무료/i.test(source)) ||
     (/모든 사용자|누구나/.test(claims) && !/all users|everyone|모든 사용자|누구나/i.test(source))) {
@@ -137,9 +146,14 @@ export async function summarizeCandidates(
       // 자유 인용 시 번역이나 의역이 섞이지 않도록 실제 원문 구절 중 하나를 선택하게 한다.
       const quotes = excerpt.split(/(?<=[.!?。])\s+/).flatMap(sentence => sentence.match(/.{1,130}/gu) ?? [])
         .map(text => text.trim()).filter(text => text.length >= 12 && text.length <= 140);
-      const options = [...new Set(["", ...quotes, excerpt.slice(0, 110).trim()])];
+      const options = [...new Set(["", ...(quotes.length ? quotes : [excerpt.slice(0, 110).trim()])])];
       const requestSchema = { ...schema, properties: { ...schema.properties, evidence: { type: "string", enum: options } } };
-      const result = await generate(system, JSON.stringify({ product, headline, excerpt }), requestSchema);
+      let guidance = "";
+      if (/compar|side by side|비교/i.test(material)) guidance = "공개 논문 초록 두 편에서 연구 대상과 관찰 기간을 나란히 대조하는 상황을 고려하세요.";
+      else if (/transcri|audio|전사|음성/i.test(material)) guidance = "공개 학회 강의에서 전문용어가 나오는 구간을 원음과 대조하는 상황을 고려하세요.";
+      else if (/video|image|이미지|영상/i.test(material)) guidance = "가상 대기실 안내 화면의 동선이나 표시 시간을 확인하는 상황을 고려하세요.";
+      else if (/coding|developer|terminal|코딩/i.test(material)) guidance = "가상 접수 프로그램에서 마감 시각 전후의 동작을 확인하는 상황을 고려하세요.";
+      const result = await generate(system + "\n" + guidance, JSON.stringify({ product, headline, excerpt }), requestSchema);
       const copy = checkedCopy(result, excerpt, headline);
       if (!copy) continue;
       const release = { id, product, date, source, ...copy };

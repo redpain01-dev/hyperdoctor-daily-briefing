@@ -16,6 +16,13 @@ const copy = {
 };
 const previous = { version: 1, checkedAt: "2026-12-14T21:00:00.000Z", unavailable: [], items: [] };
 
+test("활용 예시에 원문과 무관한 파일 형식과 기능이 끼어들면 발행하지 않는다", async () => {
+  for (const application of ["가상 보고서를 PDF로 내보내고 비교하세요.", "가상 공지를 번역한 뒤 내용을 대조하세요."]) {
+    const result = await summarizeCandidates([original], previous, async () => ({ ...copy, application }));
+    assert.deepEqual(result, { items: [], failed: ["Claude"] });
+  }
+});
+
 test("한 발표에서 검증된 한국어 문안만 뽑고 원문 정보는 수집기가 결정한다", async () => {
   let request;
   const output = await summarizeCandidates([original], previous, async (system, user, schema) => {
