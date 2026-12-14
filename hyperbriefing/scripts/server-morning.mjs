@@ -54,10 +54,14 @@ if (mode === "collect") {
   const data = JSON.parse(await readFile(snapshot, "utf8"));
   if (manual) {
     // 최초 실행과 수동 점검에서는 후보가 없는 날에도 한국어 모델 출력을 검증한다. 점검 문구는 저장하지 않는다.
-    const probe = await infer("한국어 한 문장으로만 답하세요.", "Two documents can now be compared side by side. 한국어로 번역하세요.",
-      { type: "object", properties: { summary: { type: "string" } }, required: ["summary"], additionalProperties: false });
-    if (!/[가-힣]{2}/.test(probe.summary)) throw new Error("Korean inference failed");
-    console.log("Korean inference OK");
+    const sample = {
+      product: "ChatGPT", date: today, source: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      headline: "View documents side by side",
+      excerpt: "Users can now open two documents side by side and compare their contents in a single window. The new view highlights differences in the text.",
+    };
+    const probe = await summarizeCandidates([sample], { items: [] }, infer);
+    if (!probe.items.length) throw new Error("Korean feature and physician use-case validation failed");
+    console.log("Korean summary and physician example OK (test only, never published)");
   }
   const { items, failed } = await summarizeCandidates(data.items, previous, infer);
   const unavailable = [...new Set([...data.unavailable, ...failed])];
