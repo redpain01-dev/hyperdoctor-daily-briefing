@@ -1,10 +1,73 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-15T15:45:31.556Z",
+  "checkedAt": "2026-12-16T09:00:28.101Z",
   "unavailable": [
     "Claude"
   ],
   "items": [
+    {
+      "id": "auto-574a781d18664b133f6d2607",
+      "product": "ChatGPT",
+      "date": "2026-12-15",
+      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "headline": "메일로 도트 관리",
+      "feature": "의사가 도트에 메일을 보내고, 도트가 메일을 받고 응답할 수 있는 기능이 추가되었습니다. 이 기능은 ChatGPT Plus, Pro, Business 계획에서 사용 가능합니다.",
+      "application": "가상의 의료 교육 자료에서, 의사가 도트에 메일을 보내서 특정 의료 기관의 예약 가능 시간을 확인하는 데 사용할 수 있습니다. 이 메일을 통해 도트가 해당 기관에 연락하여 예약 가능 시간을 확인하고, 의사가 이를 확인할 수 있도록 합니다."
+    },
+    {
+      "id": "auto-ebbb3805ada1180e8769234d",
+      "product": "ChatGPT",
+      "date": "2026-12-15",
+      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "headline": "Read Aloud에 개선된 음성 추가",
+      "feature": "웹에서만 사용 가능한 Read Aloud 음성 모델 선택 기능이 추가되었으며, 21일간 기존 모델로의 전환 가능",
+      "application": "가상의 웹 기반 ChatGPT 사용자가 Read Aloud 기능의 음성 모델을 확인하고, 21일간 기존 모델로의 전환을 선택할 수 있습니다."
+    },
+    {
+      "id": "auto-4ade535a6340be7062511809",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
+      "headline": "Claude Desktop에서 3P에 대한 디자인 및 슬라이드 기능 추가",
+      "feature": "3P 환경에서 디자인 및 슬라이드 생성 기능이 일반적으로 사용 가능해졌습니다.",
+      "application": "가상의 3P 환경에서 의사가 슬라이드 데크나 디자인을 생성하고 편집할 수 있도록 지원합니다."
+    },
+    {
+      "id": "auto-e69e0d6b7d0baea38c14761a",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "headline": "클라우드 코드에서 음성 대화 기능 추가",
+      "feature": "클라우드 코드에서 웹 및 데스크톱에서 음성 대화 기능이 추가되었습니다. 프로, 메็ก스, 유로, 팀 계획에서 베타 버전으로 제공됩니다.",
+      "application": "가상의 클라우드 코드 세션에서 '클라우드에 대화하기'를 선택하여 음성 대화를 시작할 수 있습니다. 클라우드 코드는 대화를 유지하고 요청한 작업을 수행하며 결과를 보고합니다."
+    },
+    {
+      "id": "auto-050dff7adc2240e348be10f2",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/claude-profiles-on-max-plans",
+      "headline": "Max 계획 사용자에게 Claude 프로필 추가",
+      "feature": "Max 계획에 포함된 Claude 프로필 및 사용자 이름 기능",
+      "application": "가상의 Max 계획 사용자가 claude.ai에 가상의 프로필을 생성하여 사용자 이름을 설정하고, 프로필 링크를 통해 아티팩트를 공유할 수 있습니다."
+    },
+    {
+      "id": "auto-25985cf220751724a5aedf8e",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+      "headline": "Claude Desktop에서 SSH 세션 일반적으로 이용 가능",
+      "feature": "의사가 관리하는 신뢰할 수 있는 máy에 Claude Code를 원격으로 실행할 수 있음",
+      "application": "가상의 프로젝트 환경에서 Claude Desktop의 Code 탭을 통해 원격 máy에 접근하여 코드를 실행할 수 있음"
+    },
+    {
+      "id": "auto-743a8b7bc76b2bfa2c4fcf7f",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "headline": "MCP 이벤트가 이제 클라우드 코드에서 베타로 제공됩니다",
+      "feature": "MCP 서버에서 제공하는 이벤트를 구독할 수 있는 기능이 클라우드 코드에 추가되었습니다. Pro, Max, Ultra 계획에 적용됩니다.",
+      "application": "가상의 MCP 서버에서 빌드 완료 이벤트를 구독하여 클라우드 코드가 자동으로 반응할 수 있는 상황을 확인할 수 있습니다."
+    },
     {
       "id": "auto-321d03ca04dcc66cadcc6b56",
       "product": "ChatGPT",
