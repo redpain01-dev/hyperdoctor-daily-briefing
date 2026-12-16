@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T09:19:42.951Z",
+  "checkedAt": "2026-12-16T09:39:23.253Z",
   "unavailable": [
     "Claude"
   ],
@@ -67,6 +67,24 @@
       "headline": "MCP 이벤트가 이제 클라우드 코드에서 베타로 제공됩니다",
       "feature": "MCP 서버에서 제공하는 이벤트를 구독할 수 있는 기능이 클라우드 코드에 추가되었습니다. Pro, Max, Ultra 계획에 적용됩니다.",
       "application": "가상의 MCP 서버에서 빌드 완료 이벤트를 구독하여 클라우드 코드가 자동으로 반응할 수 있는 상황을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-12edf25a6e65cb8511505cc6",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+      "headline": "Claude의 /buddy 기능 재개",
+      "feature": "Pro, Max, Ultra 계정 사용자에게 /buddy 명령어가 다시 제공됨",
+      "application": "가상의 Pro 계정 사용자가 /buddy 명령어를 입력하여 기능을 확인할 수 있음"
+    },
+    {
+      "id": "auto-2256a7ae2251b80b27c920b1",
+      "product": "Claude",
+      "date": "2026-12-15",
+      "source": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+      "headline": "Salesforce 기능이 일반적으로 이용 가능하게 변경됨",
+      "feature": "의사가 팀 및 엔터프라이즈 계획에서 Salesforce 기능을 사용할 수 있도록 변경됨",
+      "application": "가상의 팀 계획 사용자로서 Salesforce 플러그인을 설치하고, 고객 계정을 조사하고 전화 대비 준비를 할 수 있음"
     },
     {
       "id": "auto-321d03ca04dcc66cadcc6b56",
