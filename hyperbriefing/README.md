@@ -24,7 +24,7 @@
 5. [AI 프롬프트 보관함](http://127.0.0.1:3100/prompts)은 실무 18편과 기존 기초 연습 14편에 대해 제목·본문·최근 편성일 검색과 주제·저장 여부 필터를 제공한다. 아직 편성하지 않은 자료는 날짜를 표시하지 않는다. 별표를 누르면 현재 브라우저에 실습 ID만 저장하며, 브라우저 데이터를 지우면 사라진다. 다른 브라우저나 운영 도메인으로 동기화되지 않는다. 원고의 ID는 고유하게 유지한다.
 6. [오늘의 AI 용어 한마디](lib/glossary.ts)는 14개 용어를 순환하며 쉬운 설명과 실무 예문, 출처를 제공한다.
 7. [로컬 LLM 실험실](lib/local-llm.ts)은 월요일부터 KV 캐시, 양자화, 첫 응답 지연, 근거 위치, 검색 증강 생성, CPU·GPU 분할 실행, 회귀 테스트를 한 주제로 삼는다. 모든 요일의 실험 방법과 결과 해석을 언제든 열 수 있다. KV 계산기는 Qwen3-8B 구조에 FP16 캐시를 가정해 입력·출력 합계와 독립 요청 수로 KV 데이터 크기만 계산한다. PC 사양을 조회하거나 실제 모델을 실행하지 않는다.
-8. [매니저에서 하이퍼브리핑 관리](http://localhost:3000/hyperbriefing)로 들어가 공지, 코너 6개의 순서와 표시 여부, 자동 요약별 문안과 노출을 변경한다. 관리자 Google 로그인이 필요하다. 기존 개원의 정석 공지와 익명 투표는 그대로 분리돼 있다.
+8. [매니저에서 하이퍼브리핑 관리](http://localhost:3000/hyperbriefing)로 들어가 Google 관리자로 로그인한다. 두 채널에 공통으로 공지 편집, 코너 관리, 익명 투표 메뉴가 있다. 하이퍼브리핑 전용 AI 업데이트는 별도 메뉴에서 수정한다. 기존 6개 코너에 한마디·명대사, 공지, 익명 투표가 더해져 총 9개를 편성한다.
 9. 로고와 공유 이미지의 `public`용 파일은 헤더, 아이콘, 카카오톡 미리보기에 사용한다.
 
 ## 갱신과 배포
@@ -46,7 +46,14 @@
 
 기본값으로 두 앱은 같은 `hyperbriefing/content` 폴더를 사용한다. 폴더 위치가 다르면 양쪽 서버의 `HYPERBRIEFING_CONTENT_DIR`에 이 폴더의 절대 경로를 지정한다. GitHub 예약 작업은 main 브랜치의 digest.json만 갱신한다.
 
-별도 배포에서 `HYPERBRIEFING_STORAGE=github` 또는 Vercel 환경이면 공개 저장소가 필요하다. 매니저의 GITHUB_REPOSITORY와 GITHUB_BRANCH를 독자 앱의 HYPERBRIEFING_REPOSITORY와 HYPERBRIEFING_BRANCH에 맞춘다. 매니저는 control.json만 발행하고 독자 앱은 raw.githubusercontent.com에서 두 파일을 읽는다. 캐시 전파에 시간이 걸릴 수 있다. 별도 로컬 작업은 GitHub 발행과 독립적이다. 공개 저장소의 숨김은 화면 표시 제어이므로 민감한 자료를 저장하지 않는다.
+별도 배포에서 `HYPERBRIEFING_STORAGE=github` 또는 Vercel 환경이면 공개 저장소가 필요하다. 매니저의 GITHUB_REPOSITORY와 GITHUB_BRANCH를 독자 앱의 HYPERBRIEFING_REPOSITORY와 HYPERBRIEFING_BRANCH에 맞춘다. 독자 앱은 raw.githubusercontent.com에서 편성 설정과 공지, 이미지를 읽는다. 캐시 전파에 시간이 걸릴 수 있다. 별도 로컬 작업은 GitHub 발행과 독립적이다. 공개 저장소의 숨김은 화면 표시 제어이므로 민감한 자료를 저장하지 않는다.
+
+### 공지와 익명 투표
+
+- 공지 첫 발행 전에는 `content/control.json`의 이전 공지를 사용한다. 발행하면 `content/notice.json`과 직전 버전, 보관본, `content/briefing-assets/notices/hyperbriefing/`의 WebP 이미지가 함께 저장된다. 새 공지를 숨겨도 이전 공지가 다시 나타나지 않는다.
+- 코너 관리에서 공지와 투표를 각각 이동하거나 숨길 수 있다. 공지는 표시로 설정한 원고가 있을 때, 투표는 이 채널에서 공개로 설정한 투표가 있을 때만 표시된다. 코너를 숨겨도 저장된 원고와 집계는 유지된다.
+- 투표는 관리자 서버의 `/api/public/poll?channel=hyperbriefing`을 사용한다. 개발 시 관리자 개발 서버와 별도 테스트 DB를 준비하고 `HYPERBRIEFING_POLL_ORIGIN=http://localhost:3000`을 지정한다. 투표 서비스의 비밀값은 관리자 서버에만 둔다.
+- 운영 전환 시 [투표 SQL](../db/briefing-polls.sql)을 먼저 적용하고 [검증 SQL](../db/verify-briefing-polls.sql)로 확인한다. 두 독자 앱과 매니저를 모두 업데이트한 뒤 새 코너 설정을 발행한다. 개원의 정석의 기존 투표는 원래 API를 유지한다.
 
 [첫 화면](app/page.tsx)은 요청 시 한국 날짜를 구한다. 서버의 기사 캐시는 10분이 지난 뒤 들어오는 요청으로 갱신하고 15분이 지난 뒤에는 새 데이터를 기다린다. 예보 캐시는 한국 날짜별로 나뉘며 30분 후 재확인한다. 이미 열린 탭은 다시 열거나 새로고침하면 새 내용을 받는다. 서버 환경변수 `KMA_SERVICE_KEY`가 없으면 기존 Open-Meteo 대체 예보를 쓴다.
 
@@ -55,4 +62,3 @@
 ## 후속 기능 제안
 
 1. **기사에서 실습으로 연결**한다. 편집자가 확인한 기사에만 관련 실습을 붙여 새로운 기능을 접한 날 바로 써 볼 수 있게 한다.
-2. **다음 주 주제 투표**를 공지 안에 둔다. 관리자에서 채널별 초안·권한·미리보기·발행·복구를 분리한 뒤 도입한다.

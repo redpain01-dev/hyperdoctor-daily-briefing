@@ -57,7 +57,7 @@ function isBlock(value: unknown): value is NoticeBlock {
   return false;
 }
 
-function parseJson(raw: string): Notice | null {
+export function parseNoticeJson(raw: string): Notice | null {
   try {
     const value: unknown = JSON.parse(raw);
     if (!isRecord(value) || value.schemaVersion !== 1 || typeof value.enabled !== "boolean") return null;
@@ -104,7 +104,7 @@ export function getNotice(): Notice {
   const dataDirectory = path.join(process.cwd(), "src/lib/data");
   const jsonPath = path.join(dataDirectory, "notice.json");
   if (fs.existsSync(jsonPath)) {
-    const parsed = parseJson(fs.readFileSync(jsonPath, "utf-8"));
+    const parsed = parseNoticeJson(fs.readFileSync(jsonPath, "utf-8"));
     if (parsed) return parsed;
   }
   return parseLegacy(fs.readFileSync(path.join(dataDirectory, "notice.txt"), "utf-8"));

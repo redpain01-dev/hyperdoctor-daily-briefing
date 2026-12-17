@@ -1,8 +1,10 @@
 -- Anonymous Daily Briefing polls. Run as the database owner.
--- The Data API exposes only the token-protected RPC below. The admin server holds
+-- The Data API exposes only the token-protected RPCs below. The admin server holds
 -- POLL_SERVICE_TOKEN; the browser never receives it or reads individual ballots.
 -- Provision settings.service_token_hash separately with a random >=256-bit token.
 -- No application, authentication, or user tables outside this schema are changed.
+-- Install or upgrade in one transaction before enabling the Hyperbriefing client.
+begin;
 
 create schema if not exists briefing_private;
 revoke all on schema briefing_private from public, anon, authenticated;
@@ -56,6 +58,14 @@ create table if not exists briefing_private.settings (
 );
 insert into briefing_private.settings(singleton) values (true) on conflict do nothing;
 
+-- Existing polls, ballots, token hash and the clinic's active pointer stay in place.
+alter table briefing_private.polls add column if not exists channel text not null
+  default 'clinic' check (channel in ('clinic', 'hyperbriefing'));
+alter table briefing_private.settings add column if not exists hyperbriefing_active_poll_id uuid
+  references briefing_private.polls(id) on delete set null;
+create unique index if not exists polls_one_enabled_per_channel
+  on briefing_private.polls(channel) where enabled;
+
 create table if not exists briefing_private.ballots (
   poll_id uuid not null references briefing_private.polls(id) on delete restrict,
   voter_hash text not null check (voter_hash ~ '^[0-9a-f]{64}$'),
@@ -99,7 +109,20 @@ as $$
   ) from ballot_totals cross join all_counts;
 $$;
 
-create or replace function briefing_private.poll_public_snapshot()
+create or replace function briefing_private.active_poll_id(p_channel text)
+returns uuid
+language sql
+stable
+set search_path = ''
+as $$
+  select case p_channel
+    when 'clinic' then s.active_poll_id
+    when 'hyperbriefing' then s.hyperbriefing_active_poll_id
+  end
+  from briefing_private.settings s where s.singleton;
+$$;
+
+create or replace function briefing_private.poll_public_snapshot(p_channel text)
 returns jsonb
 language plpgsql
 set search_path = ''
@@ -110,8 +133,7 @@ declare
 begin
   select p.* into v_poll
   from briefing_private.polls p
-  join briefing_private.settings s on s.active_poll_id = p.id
-  where s.singleton and p.enabled;
+  where p.id = briefing_private.active_poll_id(p_channel) and p.channel = p_channel and p.enabled;
   if not found then
     return pg_catalog.jsonb_build_object(
       'poll', null, 'status', null,
@@ -133,7 +155,7 @@ begin
 end;
 $$;
 
-create or replace function briefing_private.poll_admin_snapshot()
+create or replace function briefing_private.poll_admin_snapshot(p_channel text)
 returns jsonb
 language sql
 stable
@@ -148,13 +170,22 @@ as $$
         'createdAt', p.created_at, 'updatedAt', p.updated_at,
         'results', briefing_private.poll_results(p.id)
       ) order by p.created_at desc, p.id)
-      from briefing_private.polls p
+      from briefing_private.polls p where p.channel = p_channel
     ), '[]'::jsonb),
-    'activePollId', (select s.active_poll_id from briefing_private.settings s where s.singleton)
+    'activePollId', briefing_private.active_poll_id(p_channel)
   );
 $$;
 
-create or replace function public.briefing_poll_api(
+-- Keep the original private helpers scoped to the clinic on upgrades, too.
+create or replace function briefing_private.poll_public_snapshot()
+returns jsonb language sql set search_path = ''
+as $$ select briefing_private.poll_public_snapshot('clinic'); $$;
+
+create or replace function briefing_private.poll_admin_snapshot()
+returns jsonb language sql stable set search_path = ''
+as $$ select briefing_private.poll_admin_snapshot('clinic'); $$;
+
+create or replace function public.briefing_channel_poll_api(
   p_token text,
   p_action text,
   p_payload jsonb default '{}'::jsonb
@@ -166,6 +197,7 @@ set search_path = ''
 as $$
 declare
   v_expected_hash text;
+  v_channel text;
   v_input jsonb;
   v_poll briefing_private.polls%rowtype;
   v_id uuid;
@@ -194,10 +226,15 @@ begin
     raise exception using message = 'invalid_poll', errcode = 'P0001';
   end if;
 
+  v_channel := p_payload ->> 'channel';
+  if v_channel is null or v_channel not in ('clinic', 'hyperbriefing') then
+    raise exception using message = 'invalid_poll', errcode = 'P0001';
+  end if;
+
   if p_action = 'public' then
-    return briefing_private.poll_public_snapshot();
+    return briefing_private.poll_public_snapshot(v_channel);
   elsif p_action = 'list' then
-    return briefing_private.poll_admin_snapshot();
+    return briefing_private.poll_admin_snapshot(v_channel);
   elsif p_action = 'vote' then
     if pg_catalog.jsonb_typeof(p_payload -> 'pollId') is distinct from 'string'
       or (p_payload ->> 'pollId') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -217,9 +254,9 @@ begin
 
     -- This row lock serializes votes and settings edits for this poll. It also
     -- prevents a late request from slipping through while an admin closes it.
-    select p.* into v_poll from briefing_private.polls p where p.id = v_id for update;
+    select p.* into v_poll from briefing_private.polls p where p.id = v_id and p.channel = v_channel for update;
     if not found then raise exception using message = 'poll_closed', errcode = 'P0001'; end if;
-    select s.active_poll_id into v_current from briefing_private.settings s where s.singleton;
+    v_current := briefing_private.active_poll_id(v_channel);
     v_now := pg_catalog.clock_timestamp();
     if not v_poll.enabled or v_current is distinct from v_id or v_now < v_poll.starts_at or v_now >= v_poll.ends_at then
       raise exception using message = 'poll_closed', errcode = 'P0001';
@@ -238,7 +275,7 @@ begin
     end if;
     insert into briefing_private.ballots(poll_id, voter_hash, option_ids, created_at)
       values (v_id, v_voter_hash, v_option_ids, v_now);
-    return briefing_private.poll_public_snapshot() || pg_catalog.jsonb_build_object('voted', true);
+    return briefing_private.poll_public_snapshot(v_channel) || pg_catalog.jsonb_build_object('voted', true);
 
   elsif p_action = 'save' then
     v_input := p_payload -> 'poll';
@@ -278,7 +315,8 @@ begin
 
     -- All admin saves acquire the singleton first, then poll rows. Votes never
     -- lock settings, so publishing a different poll cannot create a lock cycle.
-    select s.active_poll_id into v_current from briefing_private.settings s where s.singleton for update;
+    perform 1 from briefing_private.settings s where s.singleton for update;
+    v_current := briefing_private.active_poll_id(v_channel);
     if v_input ? 'id' then
       if pg_catalog.jsonb_typeof(v_input -> 'id') is distinct from 'string'
         or (v_input ->> 'id') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -288,38 +326,72 @@ begin
       end if;
       v_id := (v_input ->> 'id')::uuid;
       v_revision := (v_input ->> 'revision')::integer;
-      select p.* into v_poll from briefing_private.polls p where p.id = v_id for update;
+      select p.* into v_poll from briefing_private.polls p where p.id = v_id and p.channel = v_channel for update;
       if not found then raise exception using message = 'invalid_poll', errcode = 'P0001'; end if;
       if v_poll.revision <> v_revision then raise exception using message = 'revision_conflict', errcode = 'P0001'; end if;
       if (v_poll.title <> v_title or v_poll.options <> v_options or v_poll.selection_mode <> v_mode or v_poll.max_choices <> v_max)
         and exists (select 1 from briefing_private.ballots b where b.poll_id = v_id) then
         raise exception using message = 'poll_locked', errcode = 'P0001';
       end if;
+    end if;
+    -- Release the channel's unique enabled slot before publishing its replacement.
+    -- Any subsequent failure rolls back this change along with the save.
+    if v_enabled then
+      update briefing_private.polls set enabled = false, revision = revision + 1, updated_at = pg_catalog.clock_timestamp()
+        where channel = v_channel and enabled and id is distinct from v_id;
+    end if;
+    if v_id is not null then
       update briefing_private.polls set title = v_title, description = v_description, options = v_options,
         starts_at = v_starts_at, ends_at = v_ends_at, selection_mode = v_mode, max_choices = v_max,
         enabled = v_enabled, revision = revision + 1, updated_at = pg_catalog.clock_timestamp()
-        where id = v_id;
+        where id = v_id and channel = v_channel;
     else
-      insert into briefing_private.polls(title, description, options, starts_at, ends_at, selection_mode, max_choices, enabled)
-        values (v_title, v_description, v_options, v_starts_at, v_ends_at, v_mode, v_max, v_enabled)
+      insert into briefing_private.polls(channel, title, description, options, starts_at, ends_at, selection_mode, max_choices, enabled)
+        values (v_channel, v_title, v_description, v_options, v_starts_at, v_ends_at, v_mode, v_max, v_enabled)
         returning id into v_id;
     end if;
-    if v_enabled then
-      update briefing_private.polls set enabled = false, revision = revision + 1, updated_at = pg_catalog.clock_timestamp()
-        where enabled and id <> v_id;
-      update briefing_private.settings set active_poll_id = v_id where singleton;
-    elsif v_current = v_id then
-      update briefing_private.settings set active_poll_id = null where singleton;
+    if v_enabled or v_current = v_id then
+      if v_channel = 'clinic' then
+        update briefing_private.settings set active_poll_id = case when v_enabled then v_id end where singleton;
+      else
+        update briefing_private.settings set hyperbriefing_active_poll_id = case when v_enabled then v_id end where singleton;
+      end if;
     end if;
-    return briefing_private.poll_admin_snapshot();
+    return briefing_private.poll_admin_snapshot(v_channel);
   end if;
   raise exception using message = 'invalid_poll', errcode = 'P0001';
 end;
 $$;
 
+-- Legacy clients have no channel parameter. Reject conflicting channel values
+-- instead of treating an incorrectly routed Hyperbriefing save as a clinic save.
+create or replace function public.briefing_poll_api(
+  p_token text,
+  p_action text,
+  p_payload jsonb default '{}'::jsonb
+)
+returns jsonb
+language sql
+security invoker
+set search_path = ''
+as $$
+  select public.briefing_channel_poll_api(p_token, p_action,
+    case when p_payload ? 'channel' and p_payload ->> 'channel' is distinct from 'clinic'
+      then null
+      else p_payload || '{"channel":"clinic"}'::jsonb
+    end);
+$$;
+
 revoke all on all functions in schema briefing_private from public, anon, authenticated;
+revoke all on function public.briefing_channel_poll_api(text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.briefing_channel_poll_api(text, text, jsonb) to anon;
 revoke all on function public.briefing_poll_api(text, text, jsonb) from public, anon, authenticated;
 grant execute on function public.briefing_poll_api(text, text, jsonb) to anon;
 
 comment on function public.briefing_poll_api(text, text, jsonb) is
-  'Server-only Daily Briefing poll API. Requires the dedicated POLL_SERVICE_TOKEN; no raw ballot read operation.';
+  'Clinic-only compatibility API. Requires the dedicated POLL_SERVICE_TOKEN.';
+comment on function public.briefing_channel_poll_api(text, text, jsonb) is
+  'Server-only poll API scoped by channel. Requires POLL_SERVICE_TOKEN; no raw ballot read operation.';
+
+notify pgrst, 'reload schema';
+commit;

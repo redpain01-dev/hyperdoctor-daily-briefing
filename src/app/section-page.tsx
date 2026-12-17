@@ -69,6 +69,7 @@ export default async function SectionPage() {
     ),
     "hyper-soap": <HyperSoapSection />,
     notice: <NoticeSection notice={notice} />,
+    poll: <AnonymousPollCard />,
     advertisement: <AdvertisementSection />,
   };
 
@@ -78,7 +79,6 @@ export default async function SectionPage() {
 
       {sectionConfig.sections.map((section) => (
         <Fragment key={section.id}>
-          {section.id === "advertisement" && <AnonymousPollCard />}
           {section.visible && sectionViews[section.id]}
         </Fragment>
       ))}

@@ -12,6 +12,7 @@ export const SECTION_IDS = [
   "clinical-english",
   "hyper-soap",
   "notice",
+  "poll",
   "advertisement",
 ] as const;
 
@@ -33,6 +34,10 @@ export function parseSectionConfig(value: unknown): SectionConfig | null {
   for (const entry of value.sections) {
     if (!isRecord(entry) || !SECTION_IDS.includes(entry.id as SectionId) || typeof entry.visible !== "boolean") return null;
     sections.push({ id: entry.id as SectionId, visible: entry.visible });
+  }
+  const advertisement = sections.findIndex(({ id }) => id === "advertisement");
+  if (advertisement >= 0 && sections.length === SECTION_IDS.length - 1 && !sections.some(({ id }) => id === "poll")) {
+    sections.splice(advertisement, 0, { id: "poll", visible: true });
   }
   const ids = sections.map((entry) => entry.id);
   if (ids.length !== SECTION_IDS.length || new Set(ids).size !== ids.length || SECTION_IDS.some((id) => !ids.includes(id))) return null;

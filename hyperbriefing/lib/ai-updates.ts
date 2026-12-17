@@ -1,11 +1,14 @@
 // 별도로 배포되는 매니저의 src/lib/hyperbriefing/schema.ts와 같은 버전의 파일 계약이다.
 export const SECTION_LABELS = {
+  quote: "오늘의 한마디 · 오늘의 명대사",
   weather: "이번 주 날씨",
   news: "AI 소식",
   updates: "AI 업데이트 소식",
   practice: "오늘의 AI 활용법",
   term: "오늘의 AI 용어 한마디",
   lab: "로컬 LLM 실험실",
+  notice: "방장 공지",
+  poll: "익명 투표",
 } as const;
 
 export type SectionKey = keyof typeof SECTION_LABELS;
@@ -75,7 +78,7 @@ export function parseControl(value: unknown): Control {
     body: text(value.notice.body, 3000, "공지 본문"),
   };
 
-  check(Array.isArray(value.sections) && value.sections.length === Object.keys(SECTION_LABELS).length,
+  check(Array.isArray(value.sections) && (value.sections.length === 6 || value.sections.length === Object.keys(SECTION_LABELS).length),
     "하이퍼브리핑의 모든 코너를 포함해 주세요.");
   const sections = value.sections.map((section) => {
     record(section);
@@ -84,6 +87,13 @@ export function parseControl(value: unknown): Control {
     return { key: section.key as SectionKey, enabled: section.enabled };
   });
   check(new Set(sections.map(({ key }) => key)).size === sections.length, "코너 순서에 중복된 항목이 있습니다.");
+  if (sections.length === 6) {
+    // 이전 설정의 숨김·순서를 지키면서 화면에 고정돼 있던 코너만 기본 위치에 추가한다.
+    check(sections.every(({ key }) => key !== "quote" && key !== "notice" && key !== "poll"),
+      "하이퍼브리핑의 모든 코너를 포함해 주세요.");
+    sections.unshift({ key: "quote", enabled: true });
+    sections.push({ key: "notice", enabled: true }, { key: "poll", enabled: true });
+  }
 
   record(value.overrides);
   const entries = Object.entries(value.overrides);
