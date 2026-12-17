@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T22:52:21.738Z",
+  "checkedAt": "2026-12-17T23:49:06.668Z",
   "unavailable": [
     "Claude"
   ],
@@ -31,6 +31,15 @@
       "headline": "클라우드 디렉티브 기능 추가",
       "feature": "클라우드에 대한 디렉티브 기능이 macOS, Windows, Linux(X11)에서 다른 앱에서 사용할 수 있도록 확장되었습니다.",
       "application": "가상의 macOS 환경에서 클라우드 디렉티브 기능을 사용하여 다른 앱에서 텍스트를 입력할 수 있습니다. 해당 기능은 설정에서 활성화하고, 접근성 및 마이크로포트를 허용해야 합니다."
+    },
+    {
+      "id": "auto-bae1c49bca9227019c005ad8",
+      "product": "Claude",
+      "date": "2026-12-17",
+      "source": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+      "headline": "Claude Whiteboards는 일반적으로 이용 가능하게 되었습니다",
+      "feature": "의사 팀이 공유 보드에서 클라우드와 함께 브레인스토밍할 수 있는 기능이 일반적으로 이용 가능하게 되었습니다.",
+      "application": "가상의 학회 일정을 공유 보드로 관리하여 팀원들과 함께 계획을 수립할 수 있습니다."
     },
     {
       "id": "auto-92c270e1b4a4423f0526a8d7",
