@@ -1,10 +1,80 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T09:39:23.253Z",
-  "unavailable": [
-    "Claude"
-  ],
+  "checkedAt": "2026-12-17T01:02:00.147Z",
+  "unavailable": [],
   "items": [
+    {
+      "id": "auto-92c270e1b4a4423f0526a8d7",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+      "headline": "클라우드 계정으로 플러그인에 로그인",
+      "feature": "클라우드 계정으로 플러그인에 로그인할 수 있는 기능이 추가되었습니다. Free, Pro, Max, Ultra, Team 계획에서 사용 가능합니다.",
+      "application": "가상 접수 프로그램에서 마감 시각 전후의 동작을 확인하는 데, 클라우드 계정으로 플러그인에 로그인하여 접수 시스템을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-20cd4c71e75f506df4ef253b",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "headline": "클라우드 플랫폼의 OpenTelemetry 기능 일반적으로 제공됨",
+      "feature": "클라우드 플랫폼에서 OpenTelemetry를 사용하여 클라우드 요청을 기존 관찰 플랫폼에서 추적할 수 있음",
+      "application": "가상의 클라우드 플랫폼에서 OpenTelemetry를 활용하여 메시지 배치 API 요청을 추적하고, 도구 사용을 MCP 서버로 이어지며, 사용자별 토큰 사용량과 오류를 추적할 수 있음"
+    },
+    {
+      "id": "auto-d218539b0fd01888f616e385",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/rust-sdk-for-claude-api",
+      "headline": "Claude API의 Rust SDK 공개 베타 버전 출시",
+      "feature": "Claude API를 Rust로 사용할 수 있는 타입된 요청 및 응답 지원",
+      "application": "가상의 공개된 논문에서 Claude API의 Rust SDK를 사용하여 타입된 요청 및 응답을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-93434dd5903a5d59ee9adf62",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+      "headline": "파워포인트에 빠른 슬라이드 생성 기능 추가",
+      "feature": "다중 슬라이드를 동시에 생성하여 빠르게 프레젠테이션을 완성할 수 있음. 프로, 메이크, 팀, 엔터프라이즈 요금제 및 웹, 윈도우, macOS에서 지원됨",
+      "application": "가상 학회 일정에 맞춰 프레젠테이션을 빠르게 완성할 수 있음. 프레젠테이션 템플릿에 맞춰 슬라이드를 생성하고 차트를 자동으로 선택할 수 있음"
+    },
+    {
+      "id": "auto-63ffcbd453cf3f8159544d6f",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/security-center-covers-microsoft-365",
+      "headline": "의사 활용 예시: 클라우드 기능 보안 설정 확인",
+      "feature": "의사가 클라우드 기능의 보안 설정을 Excel, Word, PowerPoint, Outlook에서 확인할 수 있습니다.",
+      "application": "가상의 Microsoft 365 조직에서 '보안 포지션' 메뉴를 통해 클라우드 기능의 보안 설정을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-7ec29d660dd697c7627684ae",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+      "headline": "MCP 통행이 이제 클라우드 엔터프라이즈에 일반적으로 제공됩니다",
+      "feature": "클라우드 엔터프라이즈에서 MCP 통행 기능이 일반적으로 제공되며, 이는 프라이버트 네트워크 내의 MCP 서버에 클라우드를 연결할 수 있도록 합니다.",
+      "application": "가상의 클라우드 엔터프라이즈 환경에서 MCP 통행을 사용하여 프라이버트 네트워크 내의 서버에 클라우드를 연결할 수 있습니다."
+    },
+    {
+      "id": "auto-2213442ab8b8ae944fb7179a",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/claude-for-word-redlining",
+      "headline": "Claude for Word에서 수정 사항을 한 곳에 표시",
+      "feature": "Claude for Word에서 상대방의 마크업에 대한 수정 사항을 한 곳에 표시하여 수용하거나 거부할 수 있도록 변경",
+      "application": "가상의 학회 일정에서 Claude for Word를 사용하여 상대방의 마크업에 대한 수정 사항을 한 곳에 확인하고 수용하거나 거부할 수 있습니다."
+    },
+    {
+      "id": "auto-d3e5191cb3131292ed6c0764",
+      "product": "Claude",
+      "date": "2026-12-16",
+      "source": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+      "headline": "클라우드에서 관리된 MCP 서버로 파일 전송 및 저장 기능 추가",
+      "feature": "의사가 관리된 MCP 서버에 파일을 전송하고 서버에서 반환된 파일을 저장할 수 있음",
+      "application": "가상의 클라우드 환경에서 관리된 MCP 서버에 파일을 전송하고, 서버에서 반환된 파일을 확인할 수 있음"
+    },
     {
       "id": "auto-574a781d18664b133f6d2607",
       "product": "ChatGPT",
@@ -168,6 +238,15 @@
       "application": "가상의 일정 관리 시스템에서 Gemini Live를 사용하여 다음 약속 근처의 식당을 검색하고, 이메일을 읽고, 일정에 알림을 추가할 수 있습니다."
     },
     {
+      "id": "auto-373e45a434fe4e5dfd61d2a8",
+      "product": "Claude",
+      "date": "2026-12-14",
+      "source": "https://claude.com/changelog/claude-design-built-into-claude",
+      "headline": "Claude Design 기능이 클라우드 내부에 통합됨",
+      "feature": "클라우드 내에서 아이디어를 설계로 바로 전환할 수 있는 기능이 추가됨",
+      "application": "가상의 클라우드 사용자가 클라우드 내에서 아이디어를 설계로 바로 전환하여 개발 과정을 간소화할 수 있음"
+    },
+    {
       "id": "claude-terminal",
       "product": "Claude",
       "date": "2026-12-13",
@@ -238,51 +317,6 @@
       "headline": "GPT-6.3 Astra로 보고서 두 편의 근거 비교",
       "feature": "Work에서 문서 간 근거 차이를 분석하고 Codex에서는 기존 프로젝트 규칙에 맞춰 코드를 수정하고 테스트합니다.",
       "application": "공개 연구 보고서 두 편에서 표본 수와 결론이 다른 부분을 표로 요청하고 근거 문장을 원문과 대조하세요."
-    },
-    {
-      "id": "gemini-transcribe",
-      "product": "Gemini",
-      "date": "2026-12-10",
-      "source": "https://blog.google/intl/ko-kr/company-news/technology/gemini-transcribe-1-kr/",
-      "headline": "Transcribe 1로 긴 강의의 전문용어를 지정해 전사",
-      "feature": "Transcribe 1은 최대 8시간의 음성을 전사하고 요청당 전문용어를 최대 1,000개까지 지정할 수 있습니다.",
-      "application": "공개 강의 일부를 전사한 뒤 의학 약어 목록을 추가해 다시 실행하세요. 같은 구간에서 잘못 적힌 단어 수를 비교하세요."
-    },
-    {
-      "id": "gemini-connected",
-      "product": "Gemini",
-      "date": "2026-12-10",
-      "source": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
-      "headline": "연결 앱에서 일정과 할 일, 회의 요약 조회",
-      "feature": "연결 앱에 Any.do와 ReadAI 등이 추가돼 일정과 회의 요약을 대화에서 불러올 수 있습니다.",
-      "application": "공개 학회 준비용 테스트 일정에서 마감일만 뽑아 달라고 요청하세요. 계정의 연결 범위와 결과를 확인하세요."
-    },
-    {
-      "id": "gemini-skills",
-      "product": "Gemini",
-      "date": "2026-12-10",
-      "source": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
-      "headline": "Chrome 스킬에 참고 파일 첨부와 자동 적용 추가",
-      "feature": "Chrome에서 스킬에 참고 파일을 붙이거나 대화로 스킬을 만들 수 있습니다. 스킬별로 자동 적용도 설정할 수 있습니다.",
-      "application": "빈 논문 검토 서식을 붙이고 공개 논문 두 편을 각각 정리해 보세요. 대상과 비교군, 한계가 같은 항목에 담기는지 살펴보세요."
-    },
-    {
-      "id": "claude-duet",
-      "product": "Claude",
-      "date": "2026-12-10",
-      "source": "https://claude.com/changelog/claude-duet-out-of-research-preview",
-      "headline": "Duet에서 연결된 메일·일정의 할 일을 선별",
-      "feature": "Duet이 연구 미리보기를 마치고 지원 요금제로 확대됐습니다. 연결한 메일과 일정에서 할 일을 선별합니다.",
-      "application": "가상 학회 준비 일정으로 발표 자료 마감과 리허설이 빠지지 않는지 확인하세요. 조직 관리자의 허용 범위부터 확인합니다."
-    },
-    {
-      "id": "gemini-live",
-      "product": "Gemini",
-      "date": "2026-12-10",
-      "source": "https://aistudio.google.com/docs/changelog#12-10-2026",
-      "headline": "실시간 전사에서 말로 고친 내용을 반영",
-      "feature": "Transcribe Live 1이 최대 10분 세션에서 여러 번에 걸친 음성 정정을 반영합니다. 전화 음질에서의 전사도 개선됐습니다.",
-      "application": "가상 예약 변경 통화에서 오전을 오후로 바꿔 읽고 최종 예약 시각과 취소한 시각이 섞이지 않는지 확인하세요."
     }
   ]
 }
