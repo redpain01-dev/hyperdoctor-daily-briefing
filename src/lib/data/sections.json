@@ -38,10 +38,6 @@
       "visible": true
     },
     {
-      "id": "poll",
-      "visible": true
-    },
-    {
       "id": "notice",
       "visible": true
     },
@@ -50,5 +46,5 @@
       "visible": false
     }
   ],
-  "publishedAt": "2026-12-17T09:21:50.052Z"
+  "publishedAt": "2026-08-27T00:55:36.767Z"
 }

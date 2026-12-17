@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "title": "방장공지",
+  "title": "방장 공지",
   "blocks": [
     {
       "type": "paragraph",
@@ -25,5 +25,5 @@
     "url": "https://promo-w.vercel.app/promo/jsw-8k3d2p",
     "targetId": "notice-primary-cta"
   },
-  "publishedAt": "2026-12-17T09:21:49.872Z"
+  "publishedAt": "2026-08-27T09:00:02.004Z"
 }

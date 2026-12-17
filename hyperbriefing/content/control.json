@@ -7,10 +7,6 @@
   },
   "sections": [
     {
-      "key": "quote",
-      "enabled": true
-    },
-    {
       "key": "weather",
       "enabled": true
     },
@@ -33,14 +29,6 @@
     {
       "key": "lab",
       "enabled": true
-    },
-    {
-      "key": "notice",
-      "enabled": true
-    },
-    {
-      "key": "poll",
-      "enabled": false
     }
   ],
   "overrides": {}
