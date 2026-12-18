@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T22:54:42.382Z",
+  "checkedAt": "2026-12-18T23:54:55.741Z",
   "unavailable": [
+    "ChatGPT",
     "Claude"
   ],
   "items": [
@@ -121,6 +122,24 @@
       "headline": "Claude 데이터의 인증 쿼리 및 실시간 공유 기능 일반적으로 이용 가능",
       "feature": "Claude Data의 인증 쿼리 및 실시간 공유 기능이 일반 사용자에게 제공됨",
       "application": "가상의 공개된 논문에서 인증 쿼리 기능을 활용하여 데이터의 신뢰성을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-84dcff8d94b4e7a53323a6d2",
+      "product": "Claude",
+      "date": "2026-12-17",
+      "source": "https://claude.com/changelog/government-usage-and-spend-views",
+      "headline": "의사 활용 예시: 가상 학회 일정 확인",
+      "feature": "의사가 학회 일정을 가상으로 확인할 수 있습니다. 이 기능은 클라우드의 사용량 및 예상 지출 정보를 제공합니다.",
+      "application": "가상 학회 일정을 확인하는 데 사용할 수 있습니다. 클라우드의 사용량 및 예상 지출 정보를 통해 학회 일정을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-cb7482ec8ed44d3729c44e9d",
+      "product": "Claude",
+      "date": "2026-12-17",
+      "source": "https://claude.com/changelog/more-voice-and-dictation-languages",
+      "headline": "다국어 음성 및 텍스트 기능 확장",
+      "feature": "음성 모드와 텍스트 기능이 더 많은 언어에서 작동하게 되었으며, 모든 요금제에서 베타 버전으로 제공됩니다.",
+      "application": "가상의 공개된 논문에서 '가상'으로 사용할 수 있는 다국어 음성 및 텍스트 기능을 확인할 수 있습니다."
     },
     {
       "id": "auto-92c270e1b4a4423f0526a8d7",
