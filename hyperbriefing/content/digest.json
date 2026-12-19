@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T23:54:55.741Z",
+  "checkedAt": "2026-12-19T00:56:29.235Z",
   "unavailable": [
     "ChatGPT",
     "Claude"
@@ -140,6 +140,15 @@
       "headline": "다국어 음성 및 텍스트 기능 확장",
       "feature": "음성 모드와 텍스트 기능이 더 많은 언어에서 작동하게 되었으며, 모든 요금제에서 베타 버전으로 제공됩니다.",
       "application": "가상의 공개된 논문에서 '가상'으로 사용할 수 있는 다국어 음성 및 텍스트 기능을 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-dd94114ecea840850e1b3466",
+      "product": "Claude",
+      "date": "2026-12-17",
+      "source": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+      "headline": "Claude Motion는 일반적으로 이용 가능합니다",
+      "feature": "Team 및 Enterprise 계획에서 사용자에게 동작 기능을 제공합니다",
+      "application": "가상 대기실 안내 화면의 동선이나 표시 시간을 확인하는 데 사용할 수 있습니다"
     },
     {
       "id": "auto-92c270e1b4a4423f0526a8d7",
