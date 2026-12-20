@@ -1,11 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-20T00:03:28.513Z",
+  "checkedAt": "2026-12-20T22:29:04.710Z",
   "unavailable": [
     "ChatGPT",
     "Claude"
   ],
   "items": [
+    {
+      "id": "auto-4fddd77c802fe7e14d3040f7",
+      "product": "Claude",
+      "date": "2026-12-19",
+      "source": "https://claude.com/changelog/also-shipped-december-14-2026",
+      "headline": "가상 접수 프로그램에서 마감 시각 전후의 동작을 확인하는 방법",
+      "feature": "의사가 VS Code에서 이전 메시지를 복원할 수 있는 기능이 추가되었습니다.",
+      "application": "가상 학회 일정에서 마감 시각 전후의 동작을 확인하기 위해 VS Code에서 이전 메시지를 복원할 수 있습니다."
+    },
     {
       "id": "auto-7985448d97b060c603b0c9e2",
       "product": "ChatGPT",
@@ -338,96 +347,6 @@
       "headline": "Salesforce 기능이 일반적으로 이용 가능하게 변경됨",
       "feature": "의사가 팀 및 엔터프라이즈 계획에서 Salesforce 기능을 사용할 수 있도록 변경됨",
       "application": "가상의 팀 계획 사용자로서 Salesforce 플러그인을 설치하고, 고객 계정을 조사하고 전화 대비 준비를 할 수 있음"
-    },
-    {
-      "id": "auto-321d03ca04dcc66cadcc6b56",
-      "product": "ChatGPT",
-      "date": "2026-12-14",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "headline": "의사가 한 번에 모든 작업을 처리할 수 있도록 변경",
-      "feature": "의사가 교육, 행정, 연구에 사용하는 기능이 통합되어 사용이 편해짐",
-      "application": "가상의 학회 일정을 확인하고, 해당 일정의 세부 내용을 검색하는 데 사용할 수 있음"
-    },
-    {
-      "id": "auto-85bf9d207787af5eb1f1056b",
-      "product": "ChatGPT",
-      "date": "2026-12-14",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "headline": "ChatGPT for Mac에 Skydive 기능 추가",
-      "feature": "Mac 사용자에게 Skydive 기능을 추가하여 스크린을 보여주고 앱과 상호작용할 수 있도록 지원",
-      "application": "가상의 Mac 앱 사용자에게 Skydive 기능을 통해 스크린을 보여주고 앱과 상호작용할 수 있도록 테스트하는 예시"
-    },
-    {
-      "id": "auto-a9f90f8015c7a082ed5a4af7",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/home-in-organization-settings",
-      "headline": "조직 설정에서 홈 기능 추가",
-      "feature": "Team 및 Enterprise 계획 사용자에게 조직의 다음 단계를 한 페이지에서 확인할 수 있도록 기능 추가",
-      "application": "가상 학회 일정에서 조직의 다음 단계를 한 페이지에서 확인할 수 있도록 기능 추가"
-    },
-    {
-      "id": "auto-b4959d5e3d13cbfac4c562e7",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/plugins-api-is-generally-available",
-      "headline": "클라우드 플러그인 관리 기능 개시",
-      "feature": "클라우드 엔터프라이즈 조직의 플러그인을 자체 도구 및 릴리스 파이프라인에서 관리할 수 있는 기능이 일반적으로 제공됩니다.",
-      "application": "가상의 클라우드 엔터프라이즈 조직에서 플러그인의 버전을 업로드하고, 문제가 발생하면 사용자에게 이전 버전으로 롤백할 수 있는 기능을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-b56ba8d89d9c1cbbb3480866",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/move-chats-into-projects",
-      "headline": "대화를 프로젝트로 이동",
-      "feature": "프로, 맥스, 유로 계획의 사용자들에게 새로운 프로젝트 버전에서 베타로 제공되는 기능으로, 대화를 개인 프로젝트에 이동할 수 있습니다.",
-      "application": "가상의 프로젝트에 대화를 이동하여 관리할 수 있습니다. 프로젝트 설정 메뉴에서 대화 옵션을 선택하여 프로젝트에 이동할 수 있습니다."
-    },
-    {
-      "id": "auto-6cb41ffb9513c89fa433a424",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/home-screen-widgets-from-claude",
-      "headline": "Claude 앱에서 홈스크린 위젯 생성 기능 추가",
-      "feature": "의사가 iPhone, iPad, Android에서 프로,맥스,유로 플랜에 적용 가능한 홈스크린 위젯을 생성할 수 있습니다.",
-      "application": "가상의 iPhone 앱에서 'Claude'를 통해 홈스크린 위젯을 생성할 수 있으며, 앱이 닫혀도 위젯이 작동하도록 설정할 수 있습니다."
-    },
-    {
-      "id": "auto-54a72e05ef5748061f6d2b78",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/auto-model-router-beta",
-      "headline": "모델 라우터 베타 버전 출시",
-      "feature": "Claude Enterprise 조직의 관리자들은 베타 버전의 모델 라우터 'Auto'를 활성화하여 통합된 Claude 경험에서 새로운 채팅에 모델과 노력을 고려한 설정을 자동으로 선택할 수 있습니다.",
-      "application": "가상의 클라우드 엔터프라이즈 조직에서 'Auto' 기능을 활성화하여 새로운 채팅의 모델과 노력을 자동으로 선택하는 설정을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-d8284488d26fdc1e6dbfcbb5",
-      "product": "Gemini",
-      "date": "2026-12-14",
-      "source": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-      "headline": "새로운 Gemini 어시스턴트로 일상을 선도",
-      "feature": "새로운 Gemini 어시스턴트는 미국, 캐나다, 오스트레일리아, 한국에서 일상 업무를 연속된 대화로 처리할 수 있도록 지원합니다.",
-      "application": "가상의 미국 의사가 새로운 Gemini 어시스턴트를 사용해 일상 업무를 연속된 대화로 처리하는 방법을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-775f017c8ae3397a3453526b",
-      "product": "Gemini",
-      "date": "2026-12-14",
-      "source": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-      "headline": "Gemini Live의 최대 업데이트",
-      "feature": "의사가 일상 업무를 손으로 잡지 않고 말로 명령하여 효율적으로 처리할 수 있는 기능이 추가되었습니다.",
-      "application": "가상의 일정 관리 시스템에서 Gemini Live를 사용하여 다음 약속 근처의 식당을 검색하고, 이메일을 읽고, 일정에 알림을 추가할 수 있습니다."
-    },
-    {
-      "id": "auto-373e45a434fe4e5dfd61d2a8",
-      "product": "Claude",
-      "date": "2026-12-14",
-      "source": "https://claude.com/changelog/claude-design-built-into-claude",
-      "headline": "Claude Design 기능이 클라우드 내부에 통합됨",
-      "feature": "클라우드 내에서 아이디어를 설계로 바로 전환할 수 있는 기능이 추가됨",
-      "application": "가상의 클라우드 사용자가 클라우드 내에서 아이디어를 설계로 바로 전환하여 개발 과정을 간소화할 수 있음"
     }
   ]
 }
