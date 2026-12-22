@@ -1,11 +1,29 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-22T02:55:22.559Z",
+  "checkedAt": "2026-12-22T23:55:22.487Z",
   "unavailable": [
     "Claude",
     "ChatGPT"
   ],
   "items": [
+    {
+      "id": "auto-7e409b4471bf3d577d0203d8",
+      "product": "ChatGPT",
+      "date": "2026-12-22",
+      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "headline": "회의 녹음 기능 추가",
+      "feature": "의사가 회의 중 녹음된 내용을 실시간으로 전달받을 수 있는 기능이 추가되었습니다. 이 기능은 ChatGPT Business 및 Enterprise 사용자에게 적용됩니다.",
+      "application": "가상의 공개 학회 강의에서 의사가 회의 녹음 내용을 확인하고, 필요한 경우 실시간으로 액션 아이템을 추출할 수 있습니다."
+    },
+    {
+      "id": "auto-a032b40b0a77dffa1d92fddb",
+      "product": "Claude",
+      "date": "2026-12-22",
+      "source": "https://claude.com/changelog/projects-can-message-each-other",
+      "headline": "프로젝트 간 메시지 기능 추가",
+      "feature": "프로젝트 간 메시지 기능이 Pro, Max, Ultra 계획에서 베타로 제공됩니다.",
+      "application": "가상의 프로젝트 간 메시지 기능을 활용해 여러 프로젝트 간 정보를 공유할 수 있습니다. 프로젝트 설정에서 메시지 기능을 관리할 수 있습니다."
+    },
     {
       "id": "auto-0828b62b4be28aa2b2f0b809",
       "product": "Claude",
@@ -59,6 +77,15 @@
       "headline": "Claude Opus 5.6 및 Sonnet 5.6 출시",
       "feature": "Opus 5.6는 복잡한 작업을 오랜 시간 동안 거의 조정 없이 수행할 수 있으며, Sonnet 5.6은 일상적인 코딩과 전문 업무에 최적화됨",
       "application": "가상의 고급 개발 팀에서 Opus 5.6을 사용하여 대규모 코드베이스 검토 및 문제 원인 추적을 수행하고, Sonnet 5.6을 사용하여 버그 수정 및 보고서 작성 작업을 수행할 수 있음"
+    },
+    {
+      "id": "auto-f2122cbbc16c07dc145043b6",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "headline": "Claude Opus 5.6 및 데이터 보유 정책 변경",
+      "feature": "Opus 5.6에서 데이터 보유 기능이 업계 고객에게 추가로 제공되며, 일반 사용자는 데이터 보유 정책이 변경되지 않음",
+      "application": "가상의 업계 고객이 Opus 5.6에서 데이터 보유 기능을 활용하여 안전한 환경을 유지하는 데 사용할 수 있음"
     },
     {
       "id": "auto-4fddd77c802fe7e14d3040f7",
@@ -239,87 +266,6 @@
       "headline": "Claude Motion는 일반적으로 이용 가능합니다",
       "feature": "Team 및 Enterprise 계획에서 사용자에게 동작 기능을 제공합니다",
       "application": "가상 대기실 안내 화면의 동선이나 표시 시간을 확인하는 데 사용할 수 있습니다"
-    },
-    {
-      "id": "auto-92c270e1b4a4423f0526a8d7",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
-      "headline": "클라우드 계정으로 플러그인에 로그인",
-      "feature": "클라우드 계정으로 플러그인에 로그인할 수 있는 기능이 추가되었습니다. Free, Pro, Max, Ultra, Team 계획에서 사용 가능합니다.",
-      "application": "가상 접수 프로그램에서 마감 시각 전후의 동작을 확인하는 데, 클라우드 계정으로 플러그인에 로그인하여 접수 시스템을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-20cd4c71e75f506df4ef253b",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
-      "headline": "클라우드 플랫폼의 OpenTelemetry 기능 일반적으로 제공됨",
-      "feature": "클라우드 플랫폼에서 OpenTelemetry를 사용하여 클라우드 요청을 기존 관찰 플랫폼에서 추적할 수 있음",
-      "application": "가상의 클라우드 플랫폼에서 OpenTelemetry를 활용하여 메시지 배치 API 요청을 추적하고, 도구 사용을 MCP 서버로 이어지며, 사용자별 토큰 사용량과 오류를 추적할 수 있음"
-    },
-    {
-      "id": "auto-d218539b0fd01888f616e385",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/rust-sdk-for-claude-api",
-      "headline": "Claude API의 Rust SDK 공개 베타 버전 출시",
-      "feature": "Claude API를 Rust로 사용할 수 있는 타입된 요청 및 응답 지원",
-      "application": "가상의 공개된 논문에서 Claude API의 Rust SDK를 사용하여 타입된 요청 및 응답을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-93434dd5903a5d59ee9adf62",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
-      "headline": "파워포인트에 빠른 슬라이드 생성 기능 추가",
-      "feature": "다중 슬라이드를 동시에 생성하여 빠르게 프레젠테이션을 완성할 수 있음. 프로, 메이크, 팀, 엔터프라이즈 요금제 및 웹, 윈도우, macOS에서 지원됨",
-      "application": "가상 학회 일정에 맞춰 프레젠테이션을 빠르게 완성할 수 있음. 프레젠테이션 템플릿에 맞춰 슬라이드를 생성하고 차트를 자동으로 선택할 수 있음"
-    },
-    {
-      "id": "auto-63ffcbd453cf3f8159544d6f",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/security-center-covers-microsoft-365",
-      "headline": "의사 활용 예시: 클라우드 기능 보안 설정 확인",
-      "feature": "의사가 클라우드 기능의 보안 설정을 Excel, Word, PowerPoint, Outlook에서 확인할 수 있습니다.",
-      "application": "가상의 Microsoft 365 조직에서 '보안 포지션' 메뉴를 통해 클라우드 기능의 보안 설정을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-7ec29d660dd697c7627684ae",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
-      "headline": "MCP 통행이 이제 클라우드 엔터프라이즈에 일반적으로 제공됩니다",
-      "feature": "클라우드 엔터프라이즈에서 MCP 통행 기능이 일반적으로 제공되며, 이는 프라이버트 네트워크 내의 MCP 서버에 클라우드를 연결할 수 있도록 합니다.",
-      "application": "가상의 클라우드 엔터프라이즈 환경에서 MCP 통행을 사용하여 프라이버트 네트워크 내의 서버에 클라우드를 연결할 수 있습니다."
-    },
-    {
-      "id": "auto-2213442ab8b8ae944fb7179a",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/claude-for-word-redlining",
-      "headline": "Claude for Word에서 수정 사항을 한 곳에 표시",
-      "feature": "Claude for Word에서 상대방의 마크업에 대한 수정 사항을 한 곳에 표시하여 수용하거나 거부할 수 있도록 변경",
-      "application": "가상의 학회 일정에서 Claude for Word를 사용하여 상대방의 마크업에 대한 수정 사항을 한 곳에 확인하고 수용하거나 거부할 수 있습니다."
-    },
-    {
-      "id": "auto-d3e5191cb3131292ed6c0764",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
-      "headline": "클라우드에서 관리된 MCP 서버로 파일 전송 및 저장 기능 추가",
-      "feature": "의사가 관리된 MCP 서버에 파일을 전송하고 서버에서 반환된 파일을 저장할 수 있음",
-      "application": "가상의 클라우드 환경에서 관리된 MCP 서버에 파일을 전송하고, 서버에서 반환된 파일을 확인할 수 있음"
-    },
-    {
-      "id": "auto-a14311e0d435d4530613f9ef",
-      "product": "Claude",
-      "date": "2026-12-16",
-      "source": "https://claude.com/changelog/connect-multiple-google-accounts",
-      "headline": "다중 구글 계정 연결 기능 추가",
-      "feature": "의사가 Google 계정을 여러 개 연결하여 통합 검색 및 일정 조율이 가능해짐",
-      "application": "가상의 공개된 구글 달력 일정을 확인하여 여러 계정의 일정을 통합적으로 조율할 수 있음"
     }
   ]
 }
