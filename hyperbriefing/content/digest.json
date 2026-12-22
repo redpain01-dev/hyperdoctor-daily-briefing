@@ -1,11 +1,65 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T00:48:29.075Z",
+  "checkedAt": "2026-12-22T01:30:10.887Z",
   "unavailable": [
-    "ChatGPT",
-    "Claude"
+    "Claude",
+    "ChatGPT"
   ],
   "items": [
+    {
+      "id": "auto-0828b62b4be28aa2b2f0b809",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+      "headline": "Claude Duet에서 모델과 힘 수준 선택 가능",
+      "feature": "의사가 프로, 메็ก스, 유로 플랜 및 조직 설정이 허용하는 팀 플랜에서 Claude Duet의 모델과 힘 수준을 선택할 수 있습니다.",
+      "application": "가상의 프로 플랜 사용자가 Claude Duet의 모델과 힘 수준을 설정하여 의료 교육 자료를 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-a96bff6b40d2cc82cf482106",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+      "headline": "Claude Sonnet 5.6에서 사고가 항상 활성화됨",
+      "feature": "사고 기능이 항상 활성화된 상태로, 기존 설정을 업데이트해야 함",
+      "application": "가상의 학회 일정 확인 시, '사고' 기능이 항상 활성화되어 있음을 확인하여 요청 처리 방식을 수정해야 함"
+    },
+    {
+      "id": "auto-acad49dc87e0f286903c2807",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/structured-outputs-v2",
+      "headline": "구조화된 출력 방식 변경",
+      "feature": "Claude Opus 5.6 및 Sonnet 5.6에서 구조화된 출력이 스키마와 일치하지 않을 수 있음",
+      "application": "가상의 앱에서 Claude Opus 5.6 및 Sonnet 5.6의 구조화된 출력을 확인하는 데 사용할 수 있음"
+    },
+    {
+      "id": "auto-759182bebd56d869d4f17e46",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+      "headline": "사고 요약이 더 이상 스트리밍되지 않음",
+      "feature": "Claude Opus 5.6 및 Claude Sonnet 5.6에서 사고 요약이 더 이상 스트리밍되지 않고 한 번에 표시됩니다.",
+      "application": "가상의 공개된 논문에서, 5.6 버전의 Claude Opus 및 Sonnet에서 사고 요약이 한 번에 표시되도록 확인할 수 있습니다."
+    },
+    {
+      "id": "auto-c3800b944ab9a79d91a42908",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "headline": "클라우드 3D 빌드 기능 출시",
+      "feature": "의사들이 3D 모델 설계 및 테스트에 사용할 수 있는 기능이 추가되었습니다. 이 기능은 프로, 맥스, 유라 플랜에 적용됩니다.",
+      "application": "가상의 3D 빌드 프로젝트를 통해 의사들이 3D 모델을 설계하고 테스트할 수 있습니다. 해당 기능은 웹, 데스크탑 앱, iOS 및 안드로이드에서 사용할 수 있습니다."
+    },
+    {
+      "id": "auto-14e47a15ab41844ed11ca2d9",
+      "product": "Claude",
+      "date": "2026-12-21",
+      "source": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+      "headline": "Claude Opus 5.6 및 Sonnet 5.6 출시",
+      "feature": "Opus 5.6는 복잡한 작업을 오랜 시간 동안 거의 조정 없이 수행할 수 있으며, Sonnet 5.6은 일상적인 코딩과 전문 업무에 최적화됨",
+      "application": "가상의 고급 개발 팀에서 Opus 5.6을 사용하여 대규모 코드베이스 검토 및 문제 원인 추적을 수행하고, Sonnet 5.6을 사용하여 버그 수정 및 보고서 작성 작업을 수행할 수 있음"
+    },
     {
       "id": "auto-4fddd77c802fe7e14d3040f7",
       "product": "Claude",
@@ -266,87 +320,6 @@
       "headline": "다중 구글 계정 연결 기능 추가",
       "feature": "의사가 Google 계정을 여러 개 연결하여 통합 검색 및 일정 조율이 가능해짐",
       "application": "가상의 공개된 구글 달력 일정을 확인하여 여러 계정의 일정을 통합적으로 조율할 수 있음"
-    },
-    {
-      "id": "auto-574a781d18664b133f6d2607",
-      "product": "ChatGPT",
-      "date": "2026-12-15",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "headline": "메일로 도트 관리",
-      "feature": "의사가 도트에 메일을 보내고, 도트가 메일을 받고 응답할 수 있는 기능이 추가되었습니다. 이 기능은 ChatGPT Plus, Pro, Business 계획에서 사용 가능합니다.",
-      "application": "가상의 의료 교육 자료에서, 의사가 도트에 메일을 보내서 특정 의료 기관의 예약 가능 시간을 확인하는 데 사용할 수 있습니다. 이 메일을 통해 도트가 해당 기관에 연락하여 예약 가능 시간을 확인하고, 의사가 이를 확인할 수 있도록 합니다."
-    },
-    {
-      "id": "auto-ebbb3805ada1180e8769234d",
-      "product": "ChatGPT",
-      "date": "2026-12-15",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "headline": "Read Aloud에 개선된 음성 추가",
-      "feature": "웹에서만 사용 가능한 Read Aloud 음성 모델 선택 기능이 추가되었으며, 21일간 기존 모델로의 전환 가능",
-      "application": "가상의 웹 기반 ChatGPT 사용자가 Read Aloud 기능의 음성 모델을 확인하고, 21일간 기존 모델로의 전환을 선택할 수 있습니다."
-    },
-    {
-      "id": "auto-4ade535a6340be7062511809",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
-      "headline": "Claude Desktop에서 3P에 대한 디자인 및 슬라이드 기능 추가",
-      "feature": "3P 환경에서 디자인 및 슬라이드 생성 기능이 일반적으로 사용 가능해졌습니다.",
-      "application": "가상의 3P 환경에서 의사가 슬라이드 데크나 디자인을 생성하고 편집할 수 있도록 지원합니다."
-    },
-    {
-      "id": "auto-e69e0d6b7d0baea38c14761a",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/voice-conversations-in-claude-code",
-      "headline": "클라우드 코드에서 음성 대화 기능 추가",
-      "feature": "클라우드 코드에서 웹 및 데스크톱에서 음성 대화 기능이 추가되었습니다. 프로, 메็ก스, 유로, 팀 계획에서 베타 버전으로 제공됩니다.",
-      "application": "가상의 클라우드 코드 세션에서 '클라우드에 대화하기'를 선택하여 음성 대화를 시작할 수 있습니다. 클라우드 코드는 대화를 유지하고 요청한 작업을 수행하며 결과를 보고합니다."
-    },
-    {
-      "id": "auto-050dff7adc2240e348be10f2",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/claude-profiles-on-max-plans",
-      "headline": "Max 계획 사용자에게 Claude 프로필 추가",
-      "feature": "Max 계획에 포함된 Claude 프로필 및 사용자 이름 기능",
-      "application": "가상의 Max 계획 사용자가 claude.ai에 가상의 프로필을 생성하여 사용자 이름을 설정하고, 프로필 링크를 통해 아티팩트를 공유할 수 있습니다."
-    },
-    {
-      "id": "auto-25985cf220751724a5aedf8e",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
-      "headline": "Claude Desktop에서 SSH 세션 일반적으로 이용 가능",
-      "feature": "의사가 관리하는 신뢰할 수 있는 máy에 Claude Code를 원격으로 실행할 수 있음",
-      "application": "가상의 프로젝트 환경에서 Claude Desktop의 Code 탭을 통해 원격 máy에 접근하여 코드를 실행할 수 있음"
-    },
-    {
-      "id": "auto-743a8b7bc76b2bfa2c4fcf7f",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
-      "headline": "MCP 이벤트가 이제 클라우드 코드에서 베타로 제공됩니다",
-      "feature": "MCP 서버에서 제공하는 이벤트를 구독할 수 있는 기능이 클라우드 코드에 추가되었습니다. Pro, Max, Ultra 계획에 적용됩니다.",
-      "application": "가상의 MCP 서버에서 빌드 완료 이벤트를 구독하여 클라우드 코드가 자동으로 반응할 수 있는 상황을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-12edf25a6e65cb8511505cc6",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
-      "headline": "Claude의 /buddy 기능 재개",
-      "feature": "Pro, Max, Ultra 계정 사용자에게 /buddy 명령어가 다시 제공됨",
-      "application": "가상의 Pro 계정 사용자가 /buddy 명령어를 입력하여 기능을 확인할 수 있음"
-    },
-    {
-      "id": "auto-2256a7ae2251b80b27c920b1",
-      "product": "Claude",
-      "date": "2026-12-15",
-      "source": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
-      "headline": "Salesforce 기능이 일반적으로 이용 가능하게 변경됨",
-      "feature": "의사가 팀 및 엔터프라이즈 계획에서 Salesforce 기능을 사용할 수 있도록 변경됨",
-      "application": "가상의 팀 계획 사용자로서 Salesforce 플러그인을 설치하고, 고객 계정을 조사하고 전화 대비 준비를 할 수 있음"
     }
   ]
 }
