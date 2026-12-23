@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T01:48:13.500Z",
+  "checkedAt": "2026-12-23T23:47:00.575Z",
   "unavailable": [
     "Claude",
     "ChatGPT"
@@ -176,96 +176,6 @@
       "headline": "MCP 서버의 기능이 일반적으로 사용 가능",
       "feature": "MCP 서버가 도구와 함께 제공하는 기능은 Pro, Max, Ultra 계획에서 기본으로 사용 가능하게 되었습니다.",
       "application": "가상의 프로 계획 사용자가 MCP 서버의 기능을 기본으로 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-91e0e1dff5ffd735cb3e5461",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/smart-reports-mcp",
-      "headline": "클라우드 엔터프라이즈 기관에서 스마트 보고서 MCP 베타 버전 출시",
-      "feature": "클라우드 엔터프라이즈 기관의 사용자들이 클라우드에 조직의 사용 방식을 채팅으로 문의할 수 있는 기능이 추가되었습니다.",
-      "application": "가상의 클라우드 엔터프라이즈 기관에서 '스마트 보고서 MCP' 기능을 사용하여 조직의 사용 데이터를 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-8fbd2859ae0083f8318169c3",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
-      "headline": "의사용자가 데이터를 저장하지 않는 기능 제공",
-      "feature": "의사용자가 데이터를 저장하지 않는 기능을 사용할 수 있음",
-      "application": "가상의 의료 교육 자료에서 사용자가 데이터를 저장하지 않는 기능을 확인할 수 있음"
-    },
-    {
-      "id": "auto-1eddf8343da906b67b5368b3",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/dictate-with-quick-write",
-      "headline": "클라우드 디렉티브 기능 추가",
-      "feature": "클라우드에 대한 디렉티브 기능이 macOS, Windows, Linux(X11)에서 다른 앱에서 사용할 수 있도록 확장되었습니다.",
-      "application": "가상의 macOS 환경에서 클라우드 디렉티브 기능을 사용하여 다른 앱에서 텍스트를 입력할 수 있습니다. 해당 기능은 설정에서 활성화하고, 접근성 및 마이크로포트를 허용해야 합니다."
-    },
-    {
-      "id": "auto-bae1c49bca9227019c005ad8",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
-      "headline": "Claude Whiteboards는 일반적으로 이용 가능하게 되었습니다",
-      "feature": "의사 팀이 공유 보드에서 클라우드와 함께 브레인스토밍할 수 있는 기능이 일반적으로 이용 가능하게 되었습니다.",
-      "application": "가상의 학회 일정을 공유 보드로 관리하여 팀원들과 함께 계획을 수립할 수 있습니다."
-    },
-    {
-      "id": "auto-e530245a620862ef1e56b0fd",
-      "product": "ChatGPT",
-      "date": "2026-12-17",
-      "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "headline": "ChatGPT 앱에서 도트 사용 가능",
-      "feature": "의사가 애플 워치 앱에서 도트와의 대화를 시작할 수 있음",
-      "application": "가상의 애플 워치 앱에서 도트와의 대화를 시작하여 의사가 휴대폰이 없을 때도 도트와 대화할 수 있음"
-    },
-    {
-      "id": "auto-3d8acfec1f7c7f367f2160a3",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/claude-sheets-is-generally-available",
-      "headline": "Claude Sheets는 일반적으로 이용 가능합니다",
-      "feature": "의사와 팀이 함께 사용할 수 있는 워크시트 기능이 추가되었습니다. 모든 요금제, including Free,에 적용됩니다.",
-      "application": "가상의 교육 자료에서, '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육 자료에서 '가상'의 교육자"
-    },
-    {
-      "id": "auto-a4ba2ba00b36ffe632f80f92",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
-      "headline": "Claude 데이터의 인증 쿼리 및 실시간 공유 기능 일반적으로 이용 가능",
-      "feature": "Claude Data의 인증 쿼리 및 실시간 공유 기능이 일반 사용자에게 제공됨",
-      "application": "가상의 공개된 논문에서 인증 쿼리 기능을 활용하여 데이터의 신뢰성을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-84dcff8d94b4e7a53323a6d2",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/government-usage-and-spend-views",
-      "headline": "의사 활용 예시: 가상 학회 일정 확인",
-      "feature": "의사가 학회 일정을 가상으로 확인할 수 있습니다. 이 기능은 클라우드의 사용량 및 예상 지출 정보를 제공합니다.",
-      "application": "가상 학회 일정을 확인하는 데 사용할 수 있습니다. 클라우드의 사용량 및 예상 지출 정보를 통해 학회 일정을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-cb7482ec8ed44d3729c44e9d",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/more-voice-and-dictation-languages",
-      "headline": "다국어 음성 및 텍스트 기능 확장",
-      "feature": "음성 모드와 텍스트 기능이 더 많은 언어에서 작동하게 되었으며, 모든 요금제에서 베타 버전으로 제공됩니다.",
-      "application": "가상의 공개된 논문에서 '가상'으로 사용할 수 있는 다국어 음성 및 텍스트 기능을 확인할 수 있습니다."
-    },
-    {
-      "id": "auto-dd94114ecea840850e1b3466",
-      "product": "Claude",
-      "date": "2026-12-17",
-      "source": "https://claude.com/changelog/claude-motion-is-now-generally-available",
-      "headline": "Claude Motion는 일반적으로 이용 가능합니다",
-      "feature": "Team 및 Enterprise 계획에서 사용자에게 동작 기능을 제공합니다",
-      "application": "가상 대기실 안내 화면의 동선이나 표시 시간을 확인하는 데 사용할 수 있습니다"
     }
   ]
 }
