@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T01:50:27.437Z",
+  "checkedAt": "2026-12-25T23:27:57.364Z",
   "unavailable": [
     "Claude"
   ],
@@ -85,15 +85,6 @@
       "headline": "Claude Opus 5.6 및 데이터 보유 정책 변경",
       "feature": "Opus 5.6에서 데이터 보유 기능이 업계 고객에게 추가로 제공되며, 일반 사용자는 데이터 보유 정책이 변경되지 않음",
       "application": "가상의 업계 고객이 Opus 5.6에서 데이터 보유 기능을 활용하여 안전한 환경을 유지하는 데 사용할 수 있음"
-    },
-    {
-      "id": "auto-4fddd77c802fe7e14d3040f7",
-      "product": "Claude",
-      "date": "2026-12-19",
-      "source": "https://claude.com/changelog/also-shipped-december-14-2026",
-      "headline": "가상 접수 프로그램에서 마감 시각 전후의 동작을 확인하는 방법",
-      "feature": "의사가 VS Code에서 이전 메시지를 복원할 수 있는 기능이 추가되었습니다.",
-      "application": "가상 학회 일정에서 마감 시각 전후의 동작을 확인하기 위해 VS Code에서 이전 메시지를 복원할 수 있습니다."
     }
   ]
 }
